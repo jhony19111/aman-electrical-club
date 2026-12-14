@@ -1,1 +1,127 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aman Electrical Club</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f7f7;color:#183b43}
+header{background:#073f49;color:white;text-align:center;padding:30px 15px}
+header h1{margin:0;font-size:27px}
+header p{color:#b9eeee}
+nav{background:#087d83;padding:14px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 10px;font-weight:bold}
+main{max-width:650px;margin:22px auto;padding:0 14px}
+.card{background:white;padding:22px;margin-bottom:18px;border-radius:14px;box-shadow:0 3px 12px #0001}
+h2{color:#087d83;margin-top:0}
+label{display:block;margin:13px 0 6px;font-weight:bold}
+input,select,button{width:100%;padding:13px;border:1px solid #ccdada;border-radius:8px;font-size:16px}
+button{background:#087d83;color:white;border:0;font-weight:bold;margin-top:16px}
+button:active{opacity:.8}
+.note{font-size:13px;color:#61777a;line-height:1.6}
+footer{text-align:center;padding:22px;background:#073f49;color:white}
+</style>
+</head>
+<body>
+
+<header>
+<h1>AMAN ELECTRICAL CLUB</h1>
+<p>Aman Spinning Mill Ltd. | Electrical Section</p>
+<p>ঐক্য • শৃঙ্খলা • বন্ধুত্ব</p>
+</header>
+
+<nav>
+<a href="#jersey">জার্সি অর্ডার</a>
+<a href="#event">ইভেন্ট</a>
+<a href="#payment">পেমেন্ট</a>
+</nav>
+
+<main>
+<section class="card" id="jersey">
+<h2>🏅 জার্সি অর্ডার ফরম</h2>
+<form id="orderForm">
+<label>আপনার নাম</label>
+<input name="name" required placeholder="সম্পূর্ণ নাম লিখুন">
+
+<label>জার্সি নাম্বার</label>
+<input name="number" type="number" min="0" max="99" required placeholder="যেমন: 10">
+
+<label>জার্সির সাইজ</label>
+<select name="size" required>
+<option value="">সাইজ নির্বাচন করুন</option>
+<option>S</option><option>M</option>
+<option>L</option><option>XL</option>
+<option>XXL</option><option>XXXL</option>
+</select>
+
+<label>হাতার ধরন</label>
+<select name="sleeve" required>
+<option value="">নির্বাচন করুন</option>
+<option>ফুল হাতা</option>
+<option>হাফ হাতা</option>
+</select>
+
+<label>মোবাইল নম্বর</label>
+<input name="phone" type="tel" required placeholder="01XXXXXXXXX">
+
+<button type="submit">জার্সি অর্ডার করুন</button>
+</form>
+<p class="note" id="orderMessage"></p>
+</section>
+
+<section class="card" id="event">
+<h2>🎉 ইভেন্ট রেজিস্ট্রেশন</h2>
+<form id="eventForm">
+<label>ইভেন্টের নাম</label>
+<input name="event" required placeholder="ইভেন্টের নাম লিখুন">
+
+<label>আপনার নাম</label>
+<input name="member" required placeholder="আপনার নাম">
+
+<label>মোবাইল নম্বর</label>
+<input name="eventPhone" type="tel" required placeholder="01XXXXXXXXX">
+
+<button type="submit">রেজিস্ট্রেশন করুন</button>
+</form>
+<p class="note" id="eventMessage"></p>
+</section>
+
+<section class="card" id="payment">
+<h2>💳 পেমেন্ট অপশন</h2>
+<label>পেমেন্ট মাধ্যম</label>
+<select id="paymentMethod">
+<option>বিকাশ</option>
+<option>নগদ</option>
+</select>
+<p class="note">অনলাইন পেমেন্ট গেটওয়ে এখনো যুক্ত হয়নি। পেমেন্ট করার আগে Admin-এর কাছ থেকে অনুমোদিত নম্বর ও নির্দেশনা নিন।</p>
+</section>
+
+<section class="card">
+<h2>🔐 Admin Panel</h2>
+<p class="note">এই ওয়েবসাইটের একমাত্র Admin হলেন Club কর্তৃক নির্ধারিত দায়িত্বপ্রাপ্ত ব্যক্তি। নিরাপদ Admin Login ও অর্ডার ব্যবস্থাপনা পরবর্তী সার্ভার সংযোগের ধাপে যুক্ত হবে।</p>
+</section>
+</main>
+
+<footer>
+<strong>AMAN ELECTRICAL CLUB</strong>
+<p>Aman Spinning Mill Ltd. – Electrical Section</p>
+</footer>
+
+<script>
+document.getElementById('orderForm').addEventListener('submit',function(e){
+e.preventDefault();
+document.getElementById('orderMessage').textContent=
+'ডেমো অর্ডার ফরম পূরণ হয়েছে। অনলাইন সার্ভার যুক্ত হলে Admin-এর কাছে যাবে।';
+this.reset();
+});
+document.getElementById('eventForm').addEventListener('submit',function(e){
+e.preventDefault();
+document.getElementById('eventMessage').textContent=
+'ডেমো রেজিস্ট্রেশন সম্পন্ন হয়েছে। সার্ভার যুক্ত হলে তথ্য সংরক্ষিত হবে।';
+this.reset();
+});
+</script>
+</body>
+</html>
